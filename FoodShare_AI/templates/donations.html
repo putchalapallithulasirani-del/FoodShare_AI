@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Food Donations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 FoodShare AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/donate">Donate</a>
+        <a href="/recommend">AI Matching</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Food Donations</h1>
+
+    {% for d in donations %}
+
+    <div class="card">
+
+        <h2>🍱 {{ d.food }}</h2>
+
+        <p><b>Donor:</b> {{ d.donor }}</p>
+
+        <p><b>Quantity:</b> {{ d.quantity }} meals</p>
+
+        <p><b>Location:</b> {{ d.location }}</p>
+
+        <p><b>Pickup:</b> {{ d.pickup }}</p>
+
+        <p><b>Status:</b> {{ d.status }}</p>
+
+        {% if d.status == "Available" %}
+
+        <form method="POST"
+              action="/claim/{{ d.id }}">
+
+            <label>NGO or Volunteer Name</label>
+
+            <input type="text"
+                   name="ngo"
+                   placeholder="Enter NGO name"
+                   required>
+
+            <button type="submit">
+                Claim Food
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p><b>Claimed by:</b> {{ d.ngo }}</p>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <p>No donations available.</p>
+
+    <a class="btn" href="/donate">
+        Post Donation
+    </a>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

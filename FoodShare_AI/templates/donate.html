@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Donate Food</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 FoodShare AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/donations">Donations</a>
+        <a href="/recommend">AI Matching</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>🍱 Donate Food</h1>
+
+    <form method="POST">
+
+        <label>Donor Name</label>
+
+        <input type="text"
+               name="donor"
+               placeholder="Enter donor name"
+               required>
+
+        <label>Food Name</label>
+
+        <input type="text"
+               name="food"
+               placeholder="Rice, Biryani, Chapati"
+               required>
+
+        <label>Number of Meals</label>
+
+        <input type="number"
+               name="quantity"
+               min="1"
+               placeholder="Example: 50"
+               required>
+
+        <label>Pickup Location</label>
+
+        <input type="text"
+               name="location"
+               placeholder="Example: Ongole"
+               required>
+
+        <label>Pickup Date and Time</label>
+
+        <input type="datetime-local"
+               name="pickup"
+               required>
+
+        <div class="warning">
+
+            ⚠️ Food Safety Reminder
+
+            <p>
+                Donate only safe food. Inform the
+                collector about allergens, preparation
+                time and storage conditions.
+            </p>
+
+        </div>
+
+        <button type="submit">
+            Submit Donation
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

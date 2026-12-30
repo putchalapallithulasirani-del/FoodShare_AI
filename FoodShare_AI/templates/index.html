@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodShare AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 FoodShare AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/donate">Donate</a>
+        <a href="/donations">Donations</a>
+        <a href="/recommend">AI Matching</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h1>Share Food, Save Lives</h1>
+
+    <p>
+        AI-powered food donation platform connecting
+        food donors with NGOs and volunteers.
+    </p>
+
+    <a class="btn" href="/donate">Donate Food</a>
+
+    <a class="btn" href="/donations">Find Food</a>
+
+    <a class="btn" href="/recommend">AI Matching</a>
+
+</section>
+
+<section class="features">
+
+    <h2>Our Features</h2>
+
+    <div class="card">
+        <h3>🍱 Food Donation</h3>
+        <p>Post available surplus food.</p>
+    </div>
+
+    <div class="card">
+        <h3>🤖 AI Matching</h3>
+        <p>Recommend suitable food donations using ML.</p>
+    </div>
+
+    <div class="card">
+        <h3>🤝 NGO Claiming</h3>
+        <p>NGOs can claim available donations.</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 Dashboard</h3>
+        <p>Track donation statistics.</p>
+    </div>
+
+</section>
+
+<footer>
+    FoodShare AI | Hackathon Project
+</footer>
+
+</body>
+</html>

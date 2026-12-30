@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 FoodShare AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/donate">Donate</a>
+        <a href="/donations">Donations</a>
+        <a href="/recommend">AI Matching</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>📊 Donation Dashboard</h1>
+
+    <div class="card">
+
+        <h2>Total Donations</h2>
+
+        <h1>{{ total }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Available Donations</h2>
+
+        <h1>{{ available }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Claimed Donations</h2>
+
+        <h1>{{ claimed }}</h1>
+
+    </div>
+
+</div>
+
+</body>
+</html>

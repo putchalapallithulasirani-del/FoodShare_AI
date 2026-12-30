@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Food Matching</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 FoodShare AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/donate">Donate</a>
+        <a href="/donations">Donations</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>🤖 AI Food Matching</h1>
+
+    <p>
+        Find suitable food donations using
+        Machine Learning.
+    </p>
+
+    <form method="POST">
+
+        <label>Required Location</label>
+
+        <input type="text"
+               name="area"
+               placeholder="Example: Ongole"
+               required>
+
+        <label>Required Number of Meals</label>
+
+        <input type="number"
+               name="needed"
+               min="1"
+               placeholder="Example: 30"
+               required>
+
+        <button type="submit">
+            Find AI Recommendations
+        </button>
+
+    </form>
+
+    {% if searched %}
+
+    <h2>Recommended Donations</h2>
+
+    {% for item in results %}
+
+    <div class="card">
+
+        <h2>🍱 {{ item.donation.food }}</h2>
+
+        <p>
+            <b>Donor:</b>
+            {{ item.donation.donor }}
+        </p>
+
+        <p>
+            <b>Quantity:</b>
+            {{ item.donation.quantity }} meals
+        </p>
+
+        <p>
+            <b>Location:</b>
+            {{ item.donation.location }}
+        </p>
+
+        <p>
+            <b>Pickup:</b>
+            {{ item.donation.pickup }}
+        </p>
+
+        <p>
+            <b>Hours Remaining:</b>
+            {{ item.hours }}
+        </p>
+
+        <h3>
+            AI Match Score: {{ item.score }}/100
+        </h3>
+
+        {% if item.location_match %}
+        <p>✓ Matching location</p>
+        {% endif %}
+
+        {% if item.enough %}
+        <p>✓ Sufficient food quantity</p>
+        {% else %}
+        <p>⚠ Less than required quantity</p>
+        {% endif %}
+
+        <form method="POST"
+              action="/claim/{{ item.donation.id }}">
+
+            <label>NGO Name</label>
+
+            <input type="text"
+                   name="ngo"
+                   required>
+
+            <button type="submit">
+                Claim Food
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p>No upcoming donations available.</p>
+
+    {% endfor %}
+
+    {% endif %}
+
+    <div class="warning">
+        ⚠️ AI scores indicate suitability, not food safety.
+        Confirm food safety with the donor before collection.
+    </div>
+
+</div>
+
+</body>
+</html>
